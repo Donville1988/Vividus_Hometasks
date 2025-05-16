@@ -1,0 +1,39 @@
+Composite: When I navigate to the EPAM homepage
+Given I am on main application page
+Then page title is equal to `EPAM | Software Engineering & Product Development Services`
+
+Composite: When I check the ability to switch Light / Dark mode
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/div[2]/section/div)`
+Then an element by the cssSelector 'body.light-mode' exists
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/div[2]/section/div)`
+Then an element by the cssSelector 'body.dark-mode' exists
+
+Composite: When I check that allow to change language to UA
+Then an element with the attribute 'lang'='en' exists
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/ul/li[2]/div/div/button/span)`
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/ul/li[2]/div/nav/ul/li[6]/a)`
+Then an element with the attribute 'lang'='uk-UA' exists
+
+Composite: When I check the policies list
+Given I am on main application page
+When I wait until element located by `xpath(<element>)` appears
+When I wait until element located by `xpath(<element>)` contains text `<text>`
+
+Composite: When I check that allow to switch location list by region
+When I wait until element located by `xpath(<Region>)` appears
+When I click on element located by `xpath(<Region>)`
+When I wait until element located by `xpath(<xpathCountry>)` contains text `<Country>`
+
+Composite: When I check the search function
+Given I am on main application page
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/ul/li[3]/div/button/span[1])`
+When I enter `AI` in field located by `id(new_form_search)`
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/ul/li[3]/div/div/form/div[1]/button)`
+When I wait until element located by `xpath(//*[@id="main"]/div[1]/div/section/div[2]/div[4]/section/div[3])` appears
+Then an element with the attribute 'class'='search-results__items' exists
+
+Composite: When I check that the Company logo on the header lead to the main page
+Given I am on main application page
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[1]/header/div/div/nav/ul/li[4]/span[1]/a)`
+When I click on element located by `xpath(//*[@id="wrapper"]/div[2]/div[2]/div/div/header/div/div/div[2]/div/a)`
+Then `${current-page-url}` is equal to `https://www.epam.com/`
